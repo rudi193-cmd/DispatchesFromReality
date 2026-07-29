@@ -12,6 +12,7 @@ Three projects that show the same through-line: build real systems for real user
 | **2. Assessment Visibility** | Governance design; research synthesis; teacher-facing implementation | [White paper](../education/assessment-visibility-v1.1/white-paper.md) |
 | **3. Willow Systems Building** | Backend infrastructure; Postgres data plane; agent orchestration | [Willow systems deep dive](willow-systems-portfolio.md) |
 | **4. Honest Systems: the One-Script Fleet** (2026-10) | Systems integration; cross-repo CI; mutation testing; human-only trust root | [Case Study 4](one-script-fleet-case-study.md) |
+| **Practice** | How I work with AI agents: verification states, trust boundaries, provenance as data | [Working With Agents](working-with-agents.md) |
 | **Research thread** | Sociotechnical analysis; Paperclip lineage; right-to-fix and repair literacy | [Research portfolio](../research/README.md) |
 
 ---
