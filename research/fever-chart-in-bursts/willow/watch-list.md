@@ -16,6 +16,8 @@ Do Republicans who distanced themselves before the election close ranks after
 it, or does their self-preservation math now point to a coordinated break?
 Look for: leadership fights, votes against the administration in the lame duck.
 
+Result: [checkins/2026-12-04-insiders.md](../checkins/2026-12-04-insiders.md)
+
 ## 2027-01-03 the new Congress convenes
 provenance: fitted (press reports give 3 January 2027 as the date the new Congress meets)
 
