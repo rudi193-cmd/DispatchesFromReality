@@ -12,7 +12,7 @@
 
 | Version | Form | Status | Purpose |
 |---------|------|--------|---------|
-| **v0** | Working draft | [DRAFT.md](DRAFT.md) | The guess, the items, both ways of asking, run 1 and why it failed, freeze 2 |
+| **v0** | Working draft | [DRAFT.md](DRAFT.md) | The guess, the items, both ways of asking, both runs and why each failed |
 | **Packet** | Public summary | This file | Scope, method, evidence, claim boundaries |
 
 ---
@@ -50,7 +50,18 @@ Asked about a line from a person's files, does a small local model do better des
 
 ## Evidence: run 2 (freeze 2)
 
-*Pending.*
+`measured`: both questions cut to one plain question.
+
+| Model | choose | describe | describe, unsure | describe, wrong |
+|---|---|---|---|---|
+| Qwen 0.5B | 0.448 | 0.288 | 61% | 7% |
+| Coder 1.5B | 0.567 | 0.446 | 51% | 3% |
+| Coder 3B | 0.528 | 0.496 | 42% | 8% |
+| Qwen 3B | 0.500 | 0.448 | 55% | 4% |
+
+- Rule 1 **passed** again. Rules 2 and 3 **failed** again. Rule 4 **passed**, at 3%.
+- The unsure answers described what the line said ("It is foggy until eleven."), not what kind of writing it was.
+- Counted after the run, not a rule: a read answer was mostly right (Coder 1.5B, 46 of 49). Choosing was wrong on 30% to 72%.
 
 ---
 
@@ -58,4 +69,5 @@ Asked about a line from a person's files, does a small local model do better des
 
 - One task, five made-up people, one model family, one labeller who also wrote the reader.
 - Run 1 does not show that describing fails. It shows that this describe question asked something else.
+- Run 2's "a read answer is mostly right" was counted after the run. It is a reading, not a frozen result.
 - Nothing here is a claim about large models.

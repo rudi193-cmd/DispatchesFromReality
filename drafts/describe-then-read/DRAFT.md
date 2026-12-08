@@ -1,6 +1,6 @@
 # Let It Say What It Sees
 
-**Sean Campbell** · Small models asked to choose, and asked to describe · December 2026 · *draft: run 2 pending*
+**Sean Campbell** · Small models asked to choose, and asked to describe · December 2026
 
 *A small model asked to pick an answer tends to pick the same one every time. Asked to say what a thing is, in a few words of its own, it may say something code can read. This is a frozen test of that guess, including the first run, where it failed because of how the question was worded.*
 
@@ -64,13 +64,30 @@ The first run stands as it was. A second freeze, committed after run 1 was read 
 
 The items, the lines shown, the readers, the score, the rules and the models are freeze 1's. Its dry run was clean: on nonsense, choosing said "Yes." to all 100, and describing said "It is a single character." to all 100, which read as unsure.
 
-## Run 2
+## Run 2: closer, and still failing
 
-*Pending: the run is under way.*
+| Model | choose | describe | describe, unsure | describe, wrong |
+|---|---|---|---|---|
+| Qwen 0.5B | 0.448 | 0.288 | 61% | 7% |
+| Coder 1.5B | 0.567 | 0.446 | 51% | 3% |
+| Coder 3B | 0.528 | 0.496 | 42% | 8% |
+| Qwen 3B | 0.500 | 0.448 | 55% | 4% |
+
+Cutting the question worked as far as it went. The counting answers were gone, and describing roughly tripled its score. Choosing collapsed again: Qwen 3B said no to every item, and Qwen 0.5B gave one answer to 94%. Rule 1 passed. Rules 2 and 3 failed again, because half the described answers still read as unsure, and the score, fixed in advance, counts unsure as wrong. Rule 4 passed: the 1.5B coder was wrong on 3% of items.
+
+The unsure answers were mostly not refusals. The models described what the line said, not what kind of writing it was: "It is foggy until eleven.", "It is a rainy day.", "It is a counter sale of wire nuts", "It is a compliment to Kieran for fixing the printer." Each is a fair answer to "What is it?", and the reader, written for kinds of writing, had no word for any of them.
+
+One more count, made after the run and so not a rule: when the reader did read an answer, it was mostly right. The 1.5B coder was right on 46 of the 49 it answered, Qwen 3B on 41 of 45, Coder 3B on 49 of 57, and Qwen 0.5B on 32 of 39. Choosing, the same models were wrong on 30% to 72% of all items. Read by code, describing abstains often and is seldom wrong. Choosing always answers and is often wrong.
+
+There is no third freeze. Widening the reader's words now would fit them to answers already read. A third run would need new items.
 
 ## What this does and doesn't show
 
-*To be written once run 2 is scored.* What it can't show, whatever run 2 says: the items come from made-up people written by the same project. There is one task, five people, four models from one family, and one labeller who also wrote the reader.
+The guess, as frozen, failed twice. Describing did not beat choosing on a score that counts an unsure answer as a wrong one. What held: asked to choose, small models collapse to one answer, in both runs, for at least two of four models. A small model also answers the question it is given, not the one meant. Run 1's question invited counting and got counting; run 2's asked "what is it?" and got what the line said.
+
+What it suggests, as a reading and not a result: describing, read by code, behaves like a cautious checker rather than a classifier. It rarely says the wrong thing, and it often says nothing the code can use. Where a wrong answer costs more than no answer, as with a person's seal waiting on it, that may be the trade wanted. This study did not test that, and it set its score before it knew.
+
+What it can't show, whatever run 2 says: the items come from made-up people written by the same project. There is one task, five people, four models from one family, and one labeller who also wrote the reader.
 
 ## Where it lives
 
