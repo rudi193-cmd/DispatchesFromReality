@@ -21,6 +21,17 @@ This section collects the research work that sits behind the public writing and 
 | [SOIL-PHYS-001: the arbitrary seed and the bounded void](soil-phys-001/README.md) | A speculative ledger on zero, symmetry breaking and holography, every line marked source or reading and its sources held by hash; 61 lines checked against their texts, 42 of 53 works held, and the sources asked 7,637 questions with willow | Ledger rev 3 + checks + willow stack + packet |
 | [Before It Was in the Minutes](before-the-minutes/README.md) | The Federal Reserve's own record, 2023 to 2026, read line by line: tariffs at the podium before the minutes, the Committee's vocabulary dated, the statement halved at the change of chair, the dollar against its rule of thumb | Working draft v1 + public packet + willow stack |
 | [Adversarially verified knowledge corpus](knowledge-corpus/README.md) | Cross-domain knowledge base (science, infrastructure, people, economics, law, health, labor), adversarially fact-checked and contradiction-challenged | v1 bundle + packet |
+| [A Checker in the Loop](checker-in-the-loop/README.md) | Seven cards on checks made while they can still change something: Kaggle's Santa 2026 and PLE, a judge's own spread, a search kernel's honest zero rowed out, hooks that refuse versus rules that tell; reviewed card by card | Working draft v1 + public packet; data after the competitions close |
+
+---
+
+## Where research lands now
+
+This folder is the home for the research as it happens, Kaggle work included: each paper as a draft and its packet, and the data behind it in the packet's own `data/` folder, outside Kaggle, so anyone can use it. Each data folder's README names every file with its source, licence, how it was made and its SHA-256; the repo's check refuses a file it doesn't name.
+
+How it is meant to run is [A Research Runtime](RUNTIME.md): sources held by hash, a Willow stack that asks them, every line a sourced card. It is a plan, not built; the page says what exists today and what is open.
+
+**For potential teammates.** What you can see now: every draft and packet here, with numbers and methods in prose. What comes after each deadline: the code and data from the Kaggle competitions, in the packet's `data/` folder (PLE after 2027-01-05, Santa 2026 after 2027-01-28). Why the wait: Kaggle's rules forbid sharing competition code or data privately, outside a team, while a competition runs. If you want to work on one together before then, the rules allow it as a team; ask.
 
 ---
 
@@ -33,6 +44,7 @@ This section collects the research work that sits behind the public writing and 
 | **Local-first AI coordination frameworks** | How should agents remember, coordinate, execute, and cite evidence without opaque cloud dependence? | Backend systems research: Postgres, MCP, Grove, SAFE, Kart, LoCoMo, local inference |
 | **Tabletop mechanical engines and narrative systems** | How can rule systems generate strategy, agency, and emergent narrative without collapsing into arbitrariness? | Probability-aware systems design, mechanical balance, user experience, structured storytelling |
 | **Vintage mechanical engineering and restoration** | How do small mechanical systems preserve design knowledge across maintenance, repair, and use? | Hands-on technical documentation, spatial reasoning, mechanical troubleshooting |
+| **Checks in the loop** | Where does a check have to sit to change what a model does, and when is "nothing found" itself wrong? | Kaggle competition work, judge noise measured, pre-registered predictions counted by code |
 
 ---
 

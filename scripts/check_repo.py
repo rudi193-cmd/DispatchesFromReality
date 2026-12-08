@@ -11,6 +11,8 @@ link that names a file means that file exists.
    links — nothing is stranded where a reader can never find it — except an
    explicit, reasoned allowlist. A new file must be linked from the index
    (directly or transitively) or added here on purpose; silence is not allowed.
+3. **Every research data folder lists its files.** `research/<topic>/data/`
+   has a README.md, and every file in the folder is named in it.
 
 Run: `python scripts/check_repo.py` (stdlib only; exits non-zero on any failure).
 """
@@ -75,6 +77,20 @@ def main() -> int:
         r = md.resolve()
         if r not in reached and r not in allowed:
             failures.append(f"orphan (unreachable from README.md): {md.relative_to(ROOT)}")
+
+    # 3. Every research/<topic>/data/ folder has a README.md naming each file in it
+    #    (the research runtime's data convention, research/RUNTIME.md).
+    for data in sorted(ROOT.glob("research/*/data")):
+        if not data.is_dir():
+            continue
+        listing = data / "README.md"
+        if not listing.exists():
+            failures.append(f"data folder without README.md: {data.relative_to(ROOT)}")
+            continue
+        named = listing.read_text(encoding="utf-8", errors="replace")
+        for f in sorted(p for p in data.rglob("*") if p.is_file() and p != listing):
+            if f.relative_to(data).as_posix() not in named:
+                failures.append(f"data file not named in its README: {f.relative_to(ROOT)}")
 
     if failures:
         print(f"FAIL — {len(failures)} issue(s):")
