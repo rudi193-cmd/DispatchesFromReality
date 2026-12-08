@@ -18,7 +18,7 @@ python scripts/check_repo.py        # links resolve + everything reachable from 
 before you push; a red check is a broken link or a stranded file, and both are
 cheap to fix once you can see them.
 
-## The two invariants the check enforces
+## The three invariants the check enforces
 
 1. **Every relative Markdown link resolves.** A link that names a file the reader
    cannot open is a broken promise. External (`http`/`mailto`) links are not
@@ -30,6 +30,19 @@ cheap to fix once you can see them.
    earn a link from the index (directly or transitively) — or an entry in the
    `ALLOWLIST` at the top of `scripts/check_repo.py`, **with a reason**. Silence
    is not a valid state: an unindexed file is either a bug or a documented choice.
+3. **Every research data folder lists its files.** Data behind a packet lives in
+   `research/<topic>/data/`, with a `README.md` that names every file in the
+   folder, with its source, licence, how it was made and its SHA-256. The check
+   refuses a data folder without that README and a file the README doesn't name;
+   it does not yet hold a file to its hash. This is the first part of
+   [the research runtime](research/RUNTIME.md), a plan, not built.
+
+## Kaggle work, before a deadline
+
+Kaggle's rules forbid sharing competition code or data privately while a
+competition runs. Until a competition's deadline, a packet about it gives
+numbers and methods in prose only: no programs, no model outputs, no data from
+its task files or puzzles, here or in `data/`. They come in after the deadline.
 
 ## House conventions (not gate-enforced, but expected)
 
@@ -57,6 +70,8 @@ trusts the prose only as far as it earns it.
 |------|------|
 | `README.md` | The index — the front door the check measures reachability from |
 | `research/<topic>/` | A draft + packet pair per research thread |
+| `research/<topic>/data/` | The data behind a packet, every file named in its README |
+| `research/RUNTIME.md` | The research runtime: a plan, what exists, what is open |
 | `essays/`, `education/`, `professional/`, `lessons/`, `creative/` | The writing, all indexed from `README.md` |
 | `drafts/` | Work in progress — staging, allowlisted out of the reachability check |
 | `scripts/check_repo.py` | The gate: links resolve, everything reachable |
