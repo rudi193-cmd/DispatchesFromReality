@@ -87,7 +87,7 @@ Her answer to the third question: "A real idea forbids something." This one says
 | The open-weight model's memos | 0.35 | 0.69 |
 | All 48 | | 0.84 |
 
-Two later variants of the grounding measure ran the same way: 0.25 and 0.30 within the two models for the first, 0.36 and 0.36 for the second. Within each model, as across them, grounding runs backwards and length forwards.
+Two later variants let a claim be backed across passages, so a memo that reasons from one file to another gets credit for it: a claim counts as backed when two passages together hold all its parts, each holding some the other lacks and sharing at least one (0.25 and 0.30 within the two models), or when a chain of three such passages does (0.36 and 0.36). Both were frozen before they ran, and both still kept wrong-task memos and random words under half a real memo's share. Joining lifted every memo by about the same amount, so the order barely moved. Within each model, as across them, grounding runs backwards and length forwards.
 
 *Reading:* this sharpens card 4 and doesn't save it. Length beats grounding inside each model, which is what a judge with a length bias would produce. Whether it is that judge is the regrade's question (section 5).
 
