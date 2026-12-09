@@ -79,15 +79,28 @@ The unsure answers were mostly not refusals. The models described what the line 
 
 One more count, made after the run and so not a rule: when the reader did read an answer, it was mostly right. The 1.5B coder was right on 46 of the 49 it answered, Qwen 3B on 41 of 45, Coder 3B on 49 of 57, and Qwen 0.5B on 32 of 39. Choosing, the same models were wrong on 30% to 72% of all items. Read by code, describing abstains often and is seldom wrong. Choosing always answers and is often wrong.
 
-There is no third freeze. Widening the reader's words now would fit them to answers already read. A third run would need new items.
+Widening the reader's words would have fit them to answers already read. So the third run used new items, and turned that last count into a prediction before asking.
+
+## Freeze 3 and run 3: the count, as a prediction
+
+The third freeze kept run 2's questions, reader, score and rules, and asked them of 86 new items: each person's 21st to 40th most-kept lines, none asked of a model before. It added two rules, from run 2's count. Rule 5: of the 1.5B coder's described answers the code reads, at least 85% are right. Rule 6: at least three of the four models reach 80%.
+
+| Model | choose | describe | describe, unsure | describe, wrong | read answers right |
+|---|---|---|---|---|---|
+| Qwen 0.5B | 0.516 | 0.291 | 60% | 7% | 28 of 34 |
+| Coder 1.5B | 0.354 | 0.329 | 61% | 5% | 29 of 33 |
+| Coder 3B | 0.435 | 0.396 | 48% | 6% | 39 of 44 |
+| Qwen 3B | 0.500 | 0.258 | 68% | 5% | 23 of 27 |
+
+Rules 5 and 6 passed: on lines no one had asked a model about, what the reader read was right 82% to 89% of the time, for every model. Rules 2 and 3 failed a third time. Choosing collapsed again: Qwen 3B said no to all 86, and the 1.5B coder, choosing, scored 0.354, worse than a coin. The unsure answers again said what the line was about ("It is a health insurance fund.", "It is a pharmacy in Ballarat."), not what kind of writing it was.
 
 ## What this does and doesn't show
 
-The guess, as frozen, failed twice. Describing did not beat choosing on a score that counts an unsure answer as a wrong one. What held: asked to choose, small models collapse to one answer, in both runs, for at least two of four models. A small model also answers the question it is given, not the one meant. Run 1's question invited counting and got counting; run 2's asked "what is it?" and got what the line said.
+The guess, as frozen, failed three times. Describing did not beat choosing on a score that counts an unsure answer as a wrong one. What held: asked to choose, small models collapse to one answer, in all three runs, for at least two of four models. A small model also answers the question it is given, not the one meant. Run 1's question invited counting and got counting; run 2's asked "what is it?" and got what the line said.
 
-What it suggests, as a reading and not a result: describing, read by code, behaves like a cautious checker rather than a classifier. It rarely says the wrong thing, and it often says nothing the code can use. Where a wrong answer costs more than no answer, as with a person's seal waiting on it, that may be the trade wanted. This study did not test that, and it set its score before it knew.
+What run 3 adds is one result where there was only a reading: describing, read by code, behaves like a cautious checker rather than a classifier. It rarely says the wrong thing, and it often says nothing the code can use. Where a wrong answer costs more than no answer, as with a person's seal waiting on it, that may be the trade wanted. This study did not test that cost, and it set its score before it knew. What might close the gap is a second plain question to the model, about what kind of writing the line is: a new freeze, not more words in the reader.
 
-What it can't show, whatever run 2 says: the items come from made-up people written by the same project. There is one task, five people, four models from one family, and one labeller who also wrote the reader.
+What it can't show, whatever the runs say: the items come from made-up people written by the same project. There is one task, five people, four models from one family, and one labeller who also wrote the reader.
 
 ## Where it lives
 
