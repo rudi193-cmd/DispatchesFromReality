@@ -1,0 +1,11 @@
+# what the research is about, a line each
+format: json, schema, edit format, search/replace, whole file, markdown, structured output
+repair: program repair, bug fix, patch, buggy, fix the bug
+agents: agent, tool call, react, trajectory, action space
+self-repair: self-repair, self-debug, self-refine, self-correct, feedback, reflexion
+benchmarks: humaneval, swe-bench, quixbugs, defects4j, bugsinpy, leaderboard, mbpp
+context: long context, long-context, needle, retrieval, context window, lost in the middle, prompt length
+small models: 7b, quantized, quantization, 4-bit, 3b, small model, smaller models, open-source model
+localization: localization, localize, locate the, fault localization, suspicious
+tests: unit test, test case, reproduction test, overfitting, plausible patch
+rat's own: rat's, the seat, the mend, hand-off, quixbugs exercise
