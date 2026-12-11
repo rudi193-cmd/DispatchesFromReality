@@ -4,7 +4,7 @@
 
 **Tags:** `local-first-ai`, `small-models`, `program-repair`, `structured-output`, `benchmarks`, `provenance`, `willow`, `rat`
 
-*108 papers, the Aider leaderboards, a rebuttal, my notes and rat's own record, put in one pile and read by tools that only return passages with their file and line. What fell out, and what the tools got wrong.*
+*108 papers, the Aider leaderboards, a rebuttal, three benchmarks as rows, my notes and rat's own record and runs, put in one pile and read by tools that only return passages with their file and line. What fell out, and what the tools got wrong.*
 
 For the broader research map, see [Research Portfolio](../README.md). For the provenance states used here, see [Nobody Counts the Ad Breaks](../childrens-software-interruption/README.md). For the same willow method on the Federal Reserve's record, see [Before It Was in the Minutes](../before-the-minutes/README.md).
 
@@ -14,9 +14,9 @@ For the broader research map, see [Research Portfolio](../README.md). For the pr
 
 | Version | Form | Status | Purpose |
 |---------|------|--------|---------|
-| **v1** | Working draft | [DRAFT.md](DRAFT.md) | Full prose: what went in, how it was read, the six findings, what cuts against them, what the add-ons got wrong |
+| **v1** | Working draft | [DRAFT.md](DRAFT.md) | Full prose: what went in, how it was read, the six findings, what cuts against them, a round of data, what the add-ons got wrong |
 | **Packet** | Public summary | This file | Scope, method, evidence, claim boundaries |
-| **Stack** | willow stack | [willow/README.md](willow/README.md) | The six reading rounds and the merge stack, each step with its want |
+| **Stack** | willow stack | [willow/README.md](willow/README.md) | The six reading rounds, the data round and the merge stacks, each step with its want |
 
 ---
 
@@ -33,6 +33,7 @@ Read together, what does the published work on small models fixing code say abou
 3. **Self-repair is held back by the model's own feedback**, and the gain from a second try grows with size.
 4. **A fixed pipeline with tests to choose** beats an agent loop with the same model, and smaller models with more tries beat larger ones under the same compute.
 5. **The pile argues back.** Multi-turn chats lose the thread, benchmarks leak their solutions, and experienced developers with AI tools were slower.
+6. **The data says what the papers can't.** Read as rows beside the papers, rat's own sittings show fix testing the same failed edits again and again, and SWE-bench Lite and Verified share issues.
 
 ---
 
@@ -41,6 +42,7 @@ Read together, what does the published work on small models fixing code say abou
 - **One pile, fetched once.** 109 PDFs and 8 web pages, each kept with its address, time and SHA-256 by willow's snapshot. One address answered 404 and was written down. Two PDFs are the same paper, so the pile holds 108 papers.
 - **Read, not summarised.** willow's pdf and web-pages add-ons turned each into text; rat's OPEN.md is pointed at where it lives.
 - **Merged by ten add-ons** after each of six rounds: duplicates, contradictions, pair-drift, sort, six claim-checks and five fair-merge questions. No model is asked.
+- **Then data, as rows.** HumanEvalFix's Python half (164), SWE-bench Lite (300) and SWE-bench Verified (500), fetched by snapshot in ten pages from Hugging Face's rows service and read by json-paths into a folder of their own; 97 of rat's sitting transcripts gathered; rat's results read where they live, through a list of 22 text files. Merged again: duplicates, contradictions, sort and five more fair-merge questions.
 - **Tag every claim by provenance.** `measured` (read in the publisher's own file in the pile), `fitted` (a stated rule over measured figures), `assumed` (single source or none).
 
 ---
@@ -66,6 +68,10 @@ Read together, what does the published work on small models fixing code say abou
 | contradictions | 113 pairs, nearly all false; the one taken for real was a line break | the add-on, then the paper's lines | `measured` |
 | duplicates | 114 pairs, most the same paper fetched twice | the add-on | `measured` |
 | sort | 136 of 139 files placed; "rat" matched inside "rate" until changed | the add-on | `measured` |
+| Data in | 164 HumanEvalFix rows, 300 SWE-bench Lite, 500 SWE-bench Verified; 97 sittings; 22 result files | snapshot's log, gather, json-paths | `measured` |
+| fix retries | In the 7B's `lis` sitting, 21 different edits to one line, each tested and failed 8 times | duplicates, then the sitting's lines | `measured` |
+| Benchmarks overlap | 17 passages shared between SWE-bench Lite and Verified | duplicates | `measured` |
+| Data round, merged | duplicates 461 pairs; contradictions 124, mostly test code in rows; sort 275 of 308 placed, from 183 of 341 unsorted | the add-ons | `measured` |
 | claim-check | 2 of 4 claims held in full once worded in the papers' words; none worded my way | the add-on | `measured` |
 
 ---
@@ -76,10 +82,11 @@ Read together, what does the published work on small models fixing code say abou
 - Every finding is a passage served with its file and line, or a count an add-on printed. A claim matched only in part is said to.
 - Three papers on the contrary side are in the pile and read no further than their abstracts; they are named, not quoted.
 - rat's own runs are small: 40 QuixBugs bugs and plants on one machine. Its record is one more source here, not a result.
+- The data round's overlap is passages, not a count of shared issues; the retries are one sitting's, not a rate across rat's runs.
 - The add-ons' own misreadings are listed in the draft beside the findings.
 
 ---
 
 ## What it gives rat
 
-Tests to run on its own box: the schema against free text asked well; several samples picked by the tests against one try; a checker the model does not write; a hand-off to a larger model only when it is needed.
+Tests to run on its own box: the schema against free text asked well; several samples picked by the tests against one try; a checker the model does not write; a hand-off to a larger model only when it is needed. And a fix it needs now: fix should remember a candidate that failed, and not test it again.

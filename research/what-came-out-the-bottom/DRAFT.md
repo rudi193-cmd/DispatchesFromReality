@@ -2,7 +2,7 @@
 
 **Sean Campbell** · A research pile on small models that fix code, merged and read by willow's add-ons · December 2026
 
-*I wasn't the first to research how small models fix code, so I put the research together in one place: 108 papers, the Aider leaderboards and a rebuttal, my own notes, and the record of rat, the local runtime the research is for. Then I let willow's add-ons read it, sort it, check it against itself, and put questions to it. This is what fell out, including what the add-ons got wrong.*
+*I wasn't the first to research how small models fix code, so I put the research together in one place: 108 papers, the Aider leaderboards and a rebuttal, three benchmarks as rows, my own notes, and the record and runs of rat, the local runtime the research is for. Then I let willow's add-ons read it, sort it, check it against itself, and put questions to it. This is what fell out, including what the add-ons got wrong.*
 
 ---
 
@@ -82,6 +82,32 @@ The last round was meant to argue back, and it did.
 
 And one for small models that rat should read closely. SWE-Protégé post-trains Qwen2.5-Coder-7B-Instruct, the model rat runs, to 42.4% on SWE-bench Verified with SWE-agent, "while using expert assistance sparsely (≈4 calls per task and 11% of total tokens)". A small model that knows when to ask a larger one is close to rat's hand-off, turned the other way.
 
+## A different kind of data
+
+Papers say what their authors found. The next round put in the things they measured, and what rat measured, as rows.
+
+- **The benchmarks as rows.** snapshot fetched them once from Hugging Face's rows service, ten pages in all, and json-paths read each record as a passage. They are HumanEvalFix's Python half, 164 functions each with its planted bug, its bug type and its tests; SWE-bench Lite, 300 issues each with its gold patch and the tests that must pass; and SWE-bench Verified, 500 issues people checked could be solved.
+- **rat's runs.** gather copied the transcript of every sitting of the 7B's QuixBugs runs, the hand-off run as far as it had gone and the run before it, 97 text files. Their results were read by json-paths where they live. rat's plant results are pointed at through a list of their 22 text files, so the box follows them as they change.
+
+The merge was run over all of it.
+
+### rat retries what has already failed
+
+duplicates found 461 pairs of repeated passages, most of them inside rat's own sittings. I took them at first for the model asking for the same action again and again, which is how rat's seat most often fails. Read at their lines, most are not the model. They are fix, the step that tries code's own changes before asking the model, testing the same candidates over and over. In the 7B's sitting on `lis`, 21 different edits to one line, `if length == longest or val < arr[ends[length + 1]]:`, are each tested and each fail 8 times. On a CPU, every one of those is a run of the tests. It is a finding about rat that no paper in the pile could give, and it came from a tool built to find a file kept twice.
+
+### The benchmarks overlap, and questions cross the kinds
+
+duplicates found 17 passages shared between SWE-bench Lite and SWE-bench Verified: the same issues in both sets. A score on one is not independent of a score on the other.
+
+Questions now reach across papers, notes, rows and runs at once. Asked for an excess logic bug where code must be removed, the pile answers first with a HumanEvalFix row, then my note on how HumanEvalFix is built, then OctoPack's own page on it. Asked about a loop that stopped on the same reply, it gives, after a Django test named for a loop, my note on why rat's seat loops, then the sitting on `longest_common_subsequence` where the seat stopped because the model gave the same reply, then that exercise's line in the results, "the same reply". Asked about a gold patch for a Django issue, it gives the same Django pull request from SWE-bench Lite and from Verified, with SWE-Bench+'s passage on a model patch that only partly fixes what the gold patch fixes between them.
+
+### What this round got wrong, and what was fixed
+
+- The rows went in first under the same folder as the papers. fair-merge takes turns by folder, so the papers' text crowded out the rows: the excess logic question got OctoPack's pages and my note, and no row. In a folder of their own, the rows came first.
+- I had gather copy rat's raw JSON into the pile beside its json-paths mirror, so the box served both, and duplicates counted each twice. gather now copies only text, and the results folder is read through a list of its text files.
+- sort left 183 of 341 files unsorted: none of my phrases were in a sitting or a row. Three new categories, for bug types, the repositories SWE-bench's issues come from, and the words of a sitting, placed 275 of 308.
+- Two were not fixed, because the add-ons have no option for them. json-paths leaves out a key every record has, by design, so a row reads "excess logic" and not "bug_type: excess logic". And contradictions reads the test code inside SWE-bench's rows as dates and amounts: "37 %" in a Django template test is one side of a disagreement. It gave 124 pairs.
+
 ## What the add-ons got wrong
 
 The tools were honest about what they read, and still wrong in places. Each is worth fixing, and each is said here.
@@ -96,6 +122,6 @@ The tools were honest about what they read, and still wrong in places. Each is w
 
 ## What it is, and is not
 
-This is a reading of a pile, not a review of a field. The pile is what I chose to fetch, in six rounds, and the last round was chosen to argue. Every finding above is a passage the add-ons served with its file and line, or a count they printed, and where a claim matched only in part, that is said. None of it is a result of rat's own: rat's record is in the pile as one more source, and its runs are small.
+This is a reading of a pile, not a review of a field. The pile is what I chose to fetch, in six rounds, and the last round was chosen to argue. Every finding above is a passage the add-ons served with its file and line, or a count they printed, and where a claim matched only in part, that is said. None of it is a result of rat's own except the retries in its sittings: rat's record is in the pile as one more source, and its runs are small.
 
-What the pile gives rat is a list of tests it can run on its own box: the schema against free text asked well; several samples picked by the tests against one try; a checker the model does not write; and a hand-off to a larger model only when it is needed.
+What the pile gives rat is a list of tests it can run on its own box: the schema against free text asked well; several samples picked by the tests against one try; a checker the model does not write; and a hand-off to a larger model only when it is needed. And one fix it needs now: fix should remember a candidate that failed, and not test it again.

@@ -9,3 +9,6 @@ small models: 7b, quantized, quantization, 4-bit, 3b, small model, smaller model
 localization: localization, localize, locate the, fault localization, suspicious
 tests: unit test, test case, reproduction test, overfitting, plausible patch
 rat's own: rat's, the seat, the mend, hand-off, quixbugs exercise
+bug types: missing logic, excess logic, value misuse, operator misuse, variable misuse, function misuse
+issues: django/django, sympy/sympy, astropy/astropy, scikit-learn, matplotlib, pytest-dev, sphinx-doc, pylint-dev, psf/requests, pydata/xarray
+sittings: allow?, the same action, a reply that wasn't an action, shape, swap, stopped
