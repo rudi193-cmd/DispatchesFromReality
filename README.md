@@ -66,6 +66,13 @@ Two kids asked for a silly game and spent more of the afternoon dismissing inter
 
 → [Working draft](research/childrens-software-interruption/DRAFT.md) · [Research packet](research/childrens-software-interruption/README.md) · [Assessment visibility](education/assessment-visibility-v1.1/white-paper.md) · [Nobody Adds It Up](essays/nobody-adds-it-up/README.md)
 
+### [What Came Out the Bottom](research/what-came-out-the-bottom/README.md)
+*108 papers on small models that fix code, put in one pile with rat's own record and read by willow's add-ons* · working draft v1 · 2026-12
+
+I wasn't the first to research how small models fix code, so I put the research together: 108 papers, the Aider leaderboards, the Outlines makers' rebuttal, my notes and rat's record, each fetched once and read by tools that only return passages with their file and line. My own notes had drifted from their papers. Both sides of the JSON question hold. Self-repair is held back by the model's own feedback. And the tools got things wrong too, which are said beside the findings.
+
+→ [Working draft](research/what-came-out-the-bottom/DRAFT.md) · [Research packet](research/what-came-out-the-bottom/README.md) · [willow stack](research/what-came-out-the-bottom/willow/README.md)
+
 ### [Adversarially Verified Knowledge Corpus](research/knowledge-corpus/README.md)
 *1369 structured knowledge pairs across science, infrastructure, people, economics, law, health, and labor — adversarially fact-checked and contradiction-challenged* · v1 · 2026-08
 

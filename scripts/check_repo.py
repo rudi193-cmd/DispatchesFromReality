@@ -29,6 +29,10 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 ALLOWLIST = {
     "drafts/applied-governance-of-autonomous-systems.md":
         "work-in-progress draft; drafts/ is staging, not the published index",
+    "drafts/describe-then-read/DRAFT.md":
+        "work-in-progress draft; drafts/ is staging, not the published index",
+    "drafts/describe-then-read/README.md":
+        "work-in-progress packet; drafts/ is staging, not the published index",
     "professional/HANDOFF-2026-06-10.md":
         "internal session handoff, not reader-facing portfolio content",
     "AGENTS.md":
