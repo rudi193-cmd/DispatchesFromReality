@@ -1,6 +1,6 @@
 # Working With Agents
 
-**Sean Campbell** · Technical practice document · July 2026
+**Sean Campbell** · Technical practice document · July 2026, updated December 2026
 
 **Tags:** `agent-orchestration`, `ai-verification`, `authorization-design`, `provenance`,
 `fail-closed`, `local-first-ai`, `governance`
@@ -10,8 +10,9 @@ output is never treated as verified, the authority to *ask* is structurally sepa
 the authority to *grant*, and every artifact records how much of it a human actually
 checked.
 
-**Status:** Live practice across seven public repositories. Evidence is code and commit
-history, not testimonial.
+**Status:** Live practice across public repositories. Evidence is code and commit
+history, not testimonial. The six practices below are as written in July; what moved
+since is in [Since July](#since-july-the-model-moves-further-out).
 
 ---
 
@@ -39,7 +40,7 @@ What follows is the method that bookkeeping belongs to.
 
 ### 1. Machine output is `draft` until a human seals it
 
-Three states, never two. In [Nestor](https://github.com/rudi193-cmd/Nestor): **sealed** (a
+Three states, never two. In [Nestor](https://github.com/Die-Namic-Systems/Nestor): **sealed** (a
 human verified it — served verbatim, forever, with provenance), **draft** (a machine
 produced it — queued for review, never served as verified), **pending** (nothing to offer,
 said plainly rather than improvised).
@@ -78,7 +79,7 @@ person being protected changed from an operator to a minor.
 ### 3. Asking and granting are separate authorities, enforced by the filesystem
 
 An agent may *request* a capability. It may never *grant itself* one. In
-[willow-mcp](https://github.com/rudi193-cmd/willow-mcp) this is structural rather than
+[willow-mcp](https://github.com/willow-memory/willow-mcp) this is structural rather than
 conventional:
 
 - `grant-net` (mint an egress lease) is local CLI only — never exposed as an MCP tool
@@ -105,7 +106,7 @@ numbered bug, `diagnostic_summary` names exactly which keys the running process 
 and strict mode ships **off** by default because enabling it before the uid separation exists
 would deny egress on every current install.
 
-[willow-gate](https://github.com/rudi193-cmd/willow-gate) opens with *"Enforcement vs. audit
+[willow-gate](https://github.com/willow-memory/willow-gate) opens with *"Enforcement vs. audit
 — read this first"* and concedes that unwired it is a loud ledger, not a gate.
 
 Nestor publishes its measured false-seal rate rather than claiming accuracy, and states the
@@ -142,6 +143,62 @@ what is *not* known so it is not rediscovered. The hash-chained ledger outlives 
 that wrote it. Dead ends are recorded with their reasoning so they are not re-derived — the
 `IDEAS.md` convention tags every entry **measured / verified / hypothesis / open**, so the
 confidence level travels with the claim.
+
+---
+
+## Since July: the model moves further out
+
+The six practices still hold. What changed is where the line sits. In July an agent
+could *ask* for a capability and an operator granted it at a CLI. By December the
+agent no longer holds the person's material at all, and the decisions that are the
+person's can't be carried by an agent even when the person has said yes in chat.
+
+### The model never sees the files
+
+[Model Context Provider](https://github.com/rudi193-cmd/Model-Context-Provider) is the
+one place that decides what a model is given from a person's own files, whatever wire
+carries it. Over a plain MCP server, the model holds the tools and reaches for context.
+Here it learns only whether the files hold a question, is given one page the person
+sealed, and can send back one sentence, which code checks and the person seals. Its
+whole design is two lines:
+
+1. **A grant guards what leaves, never what is read.**
+2. **Hooks are doors, not verbs: one local runtime decides.** An MCP server, an editor
+   hook, a pipe and a page are all shims; none of them decides.
+
+Asking once per project folder per session made it usable ("just think of it like a
+normal mcp"); a seal is kept for where the person truly must decide.
+
+### The key leaves the agent's reach
+
+July's practice 4 stated the residual: agent and server on the same uid, so the agent
+could write the files that authorise it. Since 2026-12-01 the key that seals my real
+record lives in an account of its own. The record is held to the public half, written
+where only an administrator writes, and a seal happens only on the person's word,
+asked in a dialog on their desktop. No door has a verb to seal, and the runtime has
+none either.
+
+### Code first, model last
+
+Most of a pipeline doesn't need a model. In the Forge's design, what still wants a
+large model is turning a person's opening sentence into a project shape and writing
+the code: "two expensive calls, at the top and at the point of writing; twenty cheap
+steps around them." Everything between is deterministic code, tested like code.
+
+### The person's word can't be relayed
+
+Some decisions are only a person's. In [Willow](https://github.com/willow-memory/Willow),
+an add-on proposed beside a near one is held by CI (exit 42) until a person labels the
+pull request, because only a person can say two ideas are not one, and "mine is a
+little different" is the reason every duplicate was ever given. The hook enforcing it
+refuses an agent that tries to place the label, *even after the person told it to in
+the conversation*. The person types the one command; the agent reruns the check.
+
+### The check on this machine is the gate
+
+Each project's own check (the pin of what it runs on, lint, format and tests) is run
+on the machine before anything merges. A pull request or a hosted workflow is a
+record, not the gate.
 
 ---
 
@@ -260,6 +317,10 @@ member data that off-the-shelf tooling does not model.
 - That any of this makes an AI system safe. It makes what a human checked *legible*, which
   is a smaller and more defensible claim.
 - Peer review, certification, or compliance attestation of any kind.
+- That the key in its own account stops a program already running as the person. The
+  helper knows the word, not the person: a program that drew a dialog like the real one
+  could catch it, and on X11 any program can read another's dialog. The account is the
+  wall against the agent's shell, not against everything on the desktop.
 
 ---
 
@@ -286,12 +347,14 @@ member data that off-the-shelf tooling does not model.
 
 | System | What it demonstrates |
 |--------|----------------------|
-| [Nestor](https://github.com/rudi193-cmd/Nestor) | Sealed/draft/pending; measured false-seal rates; rejection as a first-class human decision; hash-chained audit |
-| [willow-mcp](https://github.com/rudi193-cmd/willow-mcp) | Three-key egress; manifest ACL; severance model; the stated residual; earned-not-scaffolded adapters |
-| [willow-gate](https://github.com/rudi193-cmd/willow-gate) | Trust ladder with bound identity; enforcement-vs-audit honesty; the friction floor |
-| [kartikeya](https://github.com/rudi193-cmd/kartikeya) | Sandboxed task execution; host-agnostic queue; network-isolated by default |
+| [Nestor](https://github.com/Die-Namic-Systems/Nestor) | Sealed/draft/pending; measured false-seal rates; rejection as a first-class human decision; hash-chained audit |
+| [willow-mcp](https://github.com/willow-memory/willow-mcp) | Three-key egress; manifest ACL; severance model; the stated residual; earned-not-scaffolded adapters |
+| [willow-gate](https://github.com/willow-memory/willow-gate) | Trust ladder with bound identity; enforcement-vs-audit honesty; the friction floor |
+| [kartikeya](https://github.com/willow-memory/kartikeya) | Sandboxed task execution; host-agnostic queue; network-isolated by default |
 | [safe-app-store #112](https://github.com/rudi193-cmd/safe-app-store/pull/112) | The worked example: authorization core, mutation testing, provenance propagation |
-| [Willow](https://github.com/rudi193-cmd/Willow) | Constitutional layer — envelopes, protected agents, ratification gates |
+| [Willow](https://github.com/willow-memory/Willow) | Constitutional layer — envelopes, protected agents, ratification gates; the near-card gate that waits on a person |
+| [Model Context Provider](https://github.com/rudi193-cmd/Model-Context-Provider) | The model never sees the files; a grant guards what leaves; the key in an account of its own; the local check as the gate |
+| [Case Study 4: the one-script fleet](one-script-fleet-case-study.md) | Cross-repo CI, mutation testing, a human-only trust root |
 | [Willow systems deep dive](willow-systems-portfolio.md) | Backend and data-plane detail |
 
 ---
