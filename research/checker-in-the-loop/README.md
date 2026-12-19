@@ -39,7 +39,7 @@ Four pieces of work in one night kept landing on one shape: a perfect checker in
 | Card | Verdict | Since |
 |------|---------|-------|
 | 2, 3, 5, 6: a checker at the moment of action | **Measured, one idea** | The hooks held; the judge's floor measured |
-| 4: grounding against the score | **Reading**, the weakest | Length beats grounding inside each model too; the regrade is running |
+| 4: grounding against the score | **Reading**, the weakest | Length beats grounding inside each model too; the regrade is graded, not yet counted |
 | 1: an unreachable bound | **Heard** | No proof found |
 | 7: the honest zero | **Half a receipt** | Rowed out: 3 false zeros of 30, every one a source the kernel couldn't read |
 
@@ -55,10 +55,10 @@ Four pieces of work in one night kept landing on one shape: a perfect checker in
 
 ---
 
-## Running, not results
+## Not yet results
 
 - **The gate harness:** checks inside the memo run (something handed in, every id named exists, every ask answered), counted by code, its prediction frozen before the trials.
-- **Card 4's regrade:** each of the 48 memos graded several times; if one memo wanders as far as the memos differ, the card says nothing.
+- **Card 4's regrade:** each of the 48 memos graded several times; if one memo wanders as far as the memos differ, the card says nothing. Graded by 2026-12-13, not yet counted.
 
 Neither is counted here.
 

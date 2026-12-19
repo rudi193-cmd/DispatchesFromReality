@@ -105,12 +105,12 @@ Two later variants let a claim be backed across passages, so a memo that reasons
 
 ---
 
-## 5. Running, not results
+## 5. Not yet results
 
-Two things are running. Neither is a result, and neither is counted here.
+Two things are not yet results, and neither is counted here.
 
 - **The gate harness.** Hanz's prediction, put to counting. The memo harness with checks inside the run: before the weak model may finish, code checks that something was handed in, that every id it names exists in its files, and that each thing the task asked is answered; a failure goes back to the model to fix. The primary outcome is those code counts, not the judge's score, and the prediction was frozen before the trials ran. If the checks move nothing, the idea is broken.
-- **Card 4's regrade.** Each of the 48 memos graded several times by the judge. If a memo's own spread is as wide as the spread between memos, card 4 says nothing.
+- **Card 4's regrade.** Each of the 48 memos graded several times by the judge. If a memo's own spread is as wide as the spread between memos, card 4 says nothing. The grading finished on 2026-12-13; the grades are not yet counted.
 
 ---
 
