@@ -20,6 +20,7 @@ For technical employers, start with the [professional portfolio packet](professi
 | [Portfolio case studies](professional/portfolio-case-studies.md) | The concise employer-facing narrative |
 | [Willow systems deep dive](professional/willow-systems-portfolio.md) | Backend/platform evidence: Postgres, queues, Grove, Kart, MCP, retrieval |
 | [Willow ecosystem inventory](professional/willow-ecosystem-inventory.md) | Repo census, SAFE apps, databases, research substrate |
+| [Case Study 4 — the one-script fleet](professional/one-script-fleet-case-study.md) | The newest work (2026-10): one core, cross-repo CI, mutation testing, an honest forecast ledger |
 
 ---
 
@@ -57,6 +58,20 @@ When a chatbot can explain a Honda Cub ignition system but still miss the model-
 A tabletop ruleset is a constrained generator: feed it player decisions and dice, and it returns strategy and story no single rule wrote. This packet treats game design as systems engineering — probability legibility, degenerate-strategy testing, and constraint-as-generator — and traces the same instinct from the Gateway Momentum Engine to a local-first agent fleet.
 
 → [Working draft](research/tabletop-mechanical-engines/DRAFT.md) · [Research packet](research/tabletop-mechanical-engines/README.md) · [Willow systems deep dive](professional/willow-systems-portfolio.md)
+
+### [Nobody Counts the Ad Breaks](research/childrens-software-interruption/README.md)
+*Children's software, interruption as an unmeasured fact, and the one number nobody sells to parents* · working draft v1 · 2026-08
+
+Two kids asked for a silly game and spent more of the afternoon dismissing interruptions than playing it — a session the studio's own dashboard would score as a success, because frustration and delight are the same shape at the metrics layer. Regulators, consumer bodies, compliance auditors and census researchers have documented everything about this except the figure that decides it: how often *this* app stops *this* child. That one is tracked in fine detail and sold by subscription to the publishers buying the ad inventory.
+
+→ [Working draft](research/childrens-software-interruption/DRAFT.md) · [Research packet](research/childrens-software-interruption/README.md) · [Assessment visibility](education/assessment-visibility-v1.1/white-paper.md) · [Nobody Adds It Up](essays/nobody-adds-it-up/README.md)
+
+### [Adversarially Verified Knowledge Corpus](research/knowledge-corpus/README.md)
+*1369 structured knowledge pairs across science, infrastructure, people, economics, law, health, and labor — adversarially fact-checked and contradiction-challenged* · v1 · 2026-08
+
+A cross-domain knowledge base built from public sources, verified through three rounds of adversarial passes (fact-check, steel-man, contradiction challenge). Every entry carries evidence with real source URLs. 546 cross-domain edges connect claims that contradict, refine, or supersede each other. The corpus feeds both Nestor (seal verification) and Jeles (source-count corroboration).
+
+→ [Research packet](research/knowledge-corpus/README.md) · [Research portfolio map](research/README.md)
 
 ### [Assessment Evidence and Expressive Pathways in AI-Present Schools](education/assessment-visibility-v1.1/white-paper.md)
 *A Framework for Assessment Visibility, Equity, and Teacher-Led Governance* · v1.1 · 2026-05-26
@@ -145,6 +160,8 @@ Lessons that teach something real through a story. No devices required for the c
 
 ## Lessons — Social Studies (Grades 6–8)
 
+Start with the **[Teacher Overview](lessons/socialstudies-6-8-teacher-overview.md)** — the series is about what the record does to you: whose account got kept, and how to think with what's missing.
+
 | Lesson | |
 |--------|-|
 | [The Long Account](lessons/socialstudies-6-8-the-long-account.md) | |
@@ -160,3 +177,15 @@ Lessons that teach something real through a story. No devices required for the c
 | Document | |
 |----------|-|
 | [Lesson Proposal — The Scribe](education/emerging-rule/emerging-rule-presentation-scribe-lesson.md) | Pitch to Emerging Rule community |
+
+---
+
+## Creative
+
+Short creative dispatches — fiction and comic pieces written in-session.
+
+| Piece | |
+|-------|-|
+| [The Grand Trine of Vega](creative/doctor-who-the-grand-trine-of-vega.md) | A *Doctor Who* closing scene |
+| [Downstream](creative/downstream.md) | A session dispatch |
+| [On the Structural Failure of Diner French Toast](creative/oakenscroll-structural-failure-of-diner-french-toast.md) | Prof. Archimedes Oakenscroll, at length |
