@@ -26,7 +26,7 @@ The rounds went where the pile was thin. The first held the papers behind the no
 
 ## How it was read
 
-Ten add-ons, run as one stack after each round:
+Six add-ons, run as one stack after each round:
 
 - **duplicates**, for passages two files share;
 - **contradictions**, for two passages that give one thing two dates or amounts;
@@ -57,7 +57,7 @@ claim-check found the second claim held in full by the rebuttal, and the first h
 
 ### Self-repair is held back by the model's own feedback
 
-*Is Self-Repair a Silver Bullet for Code Generation?* finds that "when the cost of carrying out repair is taken into account, performance gains are often modest", and hypothesises "that this is because self-repair is bottlenecked by the model's ability to provide feedback on its own code". claim-check found the paper holds that claim in full. The Qwen2.5-Coder report's own Aider table shows the same shape by size: a second try after seeing the failures takes the 7B from 55.6 to 68.4, and the 3B from 33.8 to 39.1. rat's own run of the hand-back to fix, on the 7B, is still going; the same run on the 3B is not yet done.
+*Is Self-Repair a Silver Bullet for Code Generation?* finds that "when the cost of carrying out repair is taken into account, performance gains are often modest", and hypothesises "that this is because self-repair is bottlenecked by the model's ability to provide feedback on its own code". claim-check found the paper holds that claim in full. The Qwen2.5-Coder report's own Aider table shows the same shape by size: a second try after seeing the failures takes the 7B from 55.6 to 68.4, and the 3B from 33.8 to 39.1. rat's own run of the hand-back to fix, on the 7B, went the same way. On QuixBugs, of the 35 programs that didn't crash the model server, 27 passed with the hand-back against 15 with the mend alone: 12 passed only with it and none only without, p = 0.0005 on a sign test, each run once. Of the 21 sittings handed to fix, 13 passed, and all 13 fixes are correct programs, not only passing ones. It cost time: 305 minutes against 239. The same run on the 3B has not been done.
 
 ### Models hand the bug back
 
@@ -122,6 +122,6 @@ The tools were honest about what they read, and still wrong in places. Each is w
 
 ## What it is, and is not
 
-This is a reading of a pile, not a review of a field. The pile is what I chose to fetch, in six rounds, and the last round was chosen to argue. Every finding above is a passage the add-ons served with its file and line, or a count they printed, and where a claim matched only in part, that is said. None of it is a result of rat's own except the retries in its sittings: rat's record is in the pile as one more source, and its runs are small.
+This is a reading of a pile, not a review of a field. The pile is what I chose to fetch, in six rounds, and the last round was chosen to argue. Every finding above is a passage the add-ons served with its file and line, or a count they printed, and where a claim matched only in part, that is said. None of it is a result of rat's own except the retries in its sittings and the hand-back run, whose figures are taken from rat's record (its `docs/OPEN.md`, 2026-12-11) rather than served by the add-ons: rat's record is in the pile as one more source, and its runs are small.
 
 What the pile gives rat is a list of tests it can run on its own box: the schema against free text asked well; several samples picked by the tests against one try; a checker the model does not write; and a hand-off to a larger model only when it is needed. And one fix it needs now: fix should remember a candidate that failed, and not test it again.

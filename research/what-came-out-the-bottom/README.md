@@ -41,7 +41,7 @@ Read together, what does the published work on small models fixing code say abou
 
 - **One pile, fetched once.** 109 PDFs and 8 web pages, each kept with its address, time and SHA-256 by willow's snapshot. One address answered 404 and was written down. Two PDFs are the same paper, so the pile holds 108 papers.
 - **Read, not summarised.** willow's pdf and web-pages add-ons turned each into text; rat's OPEN.md is pointed at where it lives.
-- **Merged by ten add-ons** after each of six rounds: duplicates, contradictions, pair-drift, sort, six claim-checks and five fair-merge questions. No model is asked.
+- **Merged by six add-ons** after each of six rounds: duplicates, contradictions, pair-drift, sort, six claim-checks and five fair-merge questions. No model is asked.
 - **Then data, as rows.** HumanEvalFix's Python half (164), SWE-bench Lite (300) and SWE-bench Verified (500), fetched by snapshot in ten pages from Hugging Face's rows service and read by json-paths into a folder of their own; 97 of rat's sitting transcripts gathered; rat's results read where they live, through a list of 22 text files. Merged again: duplicates, contradictions, sort and five more fair-merge questions.
 - **Tag every claim by provenance.** `measured` (read in the publisher's own file in the pile), `fitted` (a stated rule over measured figures), `assumed` (single source or none).
 
