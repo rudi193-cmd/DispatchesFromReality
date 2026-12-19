@@ -73,6 +73,17 @@ A cross-domain knowledge base built from public sources, verified through three 
 
 → [Research packet](research/knowledge-corpus/README.md) · [Research portfolio map](research/README.md)
 
+### [A Checker in the Loop](research/checker-in-the-loop/README.md)
+*Seven cards, a reviewer's verdict, and what was counted since: Kaggle competitions, a judge's own spread, an honest zero, hooks that refuse* · working draft v1 · 2026-12
+
+An answer is worth the check that stands behind it, made while it can still change something. Advice moved a weak model in 8 of 9 trials not at all; a hook that refused the action at the moment it was taken changed an assistant at once; a search kernel's "nothing holds this" turned out wrong 3 times in 30, each time because it couldn't read the source. Every line is marked measured, reading or heard, and the two predictions still running are named as running.
+
+→ [Working draft](research/checker-in-the-loop/DRAFT.md) · [Research packet](research/checker-in-the-loop/README.md) · [Data](research/checker-in-the-loop/data/README.md) · [A research runtime (plan)](research/RUNTIME.md)
+
+### Where research lands, and its data
+
+New research lands in [research/](research/README.md) as it happens, Kaggle work included: a draft and its packet per paper, and the data in the packet's own `data/` folder, outside Kaggle, so anyone can use it, each file listed with its source, licence, how it was made and its hash. Code and data from a Kaggle competition come in after that competition's deadline, because its rules forbid sharing them privately while it runs; the numbers and methods are in the prose now. Potential teammates: see [the note in the research map](research/README.md#where-research-lands-now).
+
 ### [Assessment Evidence and Expressive Pathways in AI-Present Schools](education/assessment-visibility-v1.1/white-paper.md)
 *A Framework for Assessment Visibility, Equity, and Teacher-Led Governance* · v1.1 · 2026-05-26
 
